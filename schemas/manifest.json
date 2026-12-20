@@ -102,5 +102,14 @@
       "judgeable": true,
       "aliasOf": null
     }
-  ]
+  ],
+    "payOnComplete": {
+        "specVersion": "0.1",
+        "spec": {"file": "spec/pay-on-complete-0.1.md", "sha256": "4f3b67eef8b90acaf4744b0a1020c859bdd3af35190412e2100a2c8f43a1cacf"},
+        "schemas": [
+            {"id": "release-signal--0.1", "file": "schemas/release-signal--0.1.json", "version": "0.1", "sha256": "349652258a5f9da2d4057956c24288109337ae2fac51b61cbb5c0e679a5ff3c5", "examples": ["schemas/examples/release-signal--complete-released.json", "schemas/examples/release-signal--reject-held.json", "schemas/examples/release-signal--pending-finality.json"]},
+            {"id": "pay-on-complete-agreement--0.1", "file": "schemas/pay-on-complete-agreement--0.1.json", "version": "0.1", "sha256": "e7953beff9f2069c30b2b91d2b23e2129269fc5188c99de81f52d4a22d3bc59b", "examples": ["schemas/examples/pay-on-complete-agreement--example.json"]}
+        ],
+        "conformance": {"file": "conformance/pay-on-complete-conformance.mjs", "sha256": "af18af29147eabb7529eebfde52522317c510a96c4f4a923ef1780b1fe84bc9b", "items": 15, "houseRun": {"implementation": "@tribunl/sdk", "version": "0.2.0", "passed": 15, "failed": 0, "house": true}}
+    }
 }
