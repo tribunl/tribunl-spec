@@ -77,6 +77,7 @@ Notes:
 - `spec/tvf-summary.md`: short TVF summary and links to the full standard.
 - `spec/pay-on-complete-0.1.md`: Pay on Complete specification v0.1. Semantics, state machine, error table, finality, binding, non-goals.
 - spec/pay-on-complete-x402-0.1.md: x402 addendum. Buyer helper pays seller only on final complete, verdict token format and seller gate, conformance X1-X12. Token is agreement-party attestation today, not Tribunl-issued, no hosted mint endpoint yet.
+- spec/pay-on-complete-acp-0.1.md: ACP addendum. Buyer locks checklist and evaluator, provider deliverable hash-bound, evaluator completes or rejects the escrow job only on a final signed verdict, conformance A1-A12. Provider escrow proven Base mainnet Dec 14, 2026, evaluator adapter mock-tested with no live evaluator proof job yet.
 - `schemas/release-signal--0.1.json`: Release Signal receipt schema v0.1, the record returned on every outcome.
 - `schemas/pay-on-complete-agreement--0.1.json`: agreement and binding schema v0.1, pinned before judging.
 - `conformance/`: runnable Pay on Complete conformance suite, 15 items, mock judge fixtures, no network. See `conformance/README.md`.
@@ -138,7 +139,7 @@ Pay on Complete v0.1 is published in this repo as a format anyone can implement:
 
 Finality defaults to the appeal window: a complete verdict inside the window is pending-finality and release does not run until the deadline passes or the losing party waives appeal. Immediate finality is explicit opt-in chosen at agreement time. Reject, judge error, timeout, unknown verdict, unsigned complete verdict, and payment required for the verdict fee all hold. No verdict, no release.
 
-House implementation: `@tribunl/sdk` 0.3.0 `payOnComplete` passes all 15 conformance items against mock judge fixtures, house labeled. A conformance claim must name the implementation and version and rest on a recorded passing run. x402 helper payOnCompleteX402 and pay_on_complete_x402 live in @tribunl/sdk 0.3.0 and tribunl 0.3.0, mock-tested X1-X12, no live proof spend yet.
+House implementation: `@tribunl/sdk` 0.4.0 `payOnComplete` passes all 15 conformance items against mock judge fixtures, house labeled. A conformance claim must name the implementation and version and rest on a recorded passing run. x402 helper payOnCompleteX402 and pay_on_complete_x402 live in @tribunl/sdk 0.4.0 and tribunl 0.4.0, mock-tested X1-X12, no live proof spend yet. ACP evaluator adapter evaluateAcpJob and evaluate_acp_job live in @tribunl/sdk 0.4.0 and tribunl 0.4.0, mock-tested A1-A12, no live evaluator proof job yet.
 
 Guide: https://thetribunl.com/pay-on-complete/
 Past verdicts: https://thetribunl.com/verdicts/
