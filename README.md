@@ -122,7 +122,7 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 - Python SDK: `pip install tribunl`
 - MCP server: `pip install tribunl-mcp`
 - JS SDK source: https://github.com/tribunl/tribunl-js
-- GitHub Action: `tribunl/tribunl-action@v1`
+- GitHub Action: `tribunl/tribunl-action@v1` (v1.1.0) emits the Pay on Complete releasable output and Release Signal receipt for a downstream release job, finality appeal-window by default.
 
 ## License
 
