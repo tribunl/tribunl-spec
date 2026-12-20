@@ -46,9 +46,9 @@
   ],
   "outcomeRule": "all-pass-complete",
   "judgeNote": "Same checks as tribunl/core@0.2, the research rubric behind the public bundles.",
-  "historyNote": "Shared history: core and research are two names for the same house checklist. Both show the same 572 public vault verdicts. Count that corpus once, not once per name.",
+  "historyNote": "Shared history: core and research are two names for the same house checklist. Both show the same 616 public vault verdicts. Count that corpus once, not once per name.",
   "statsScope": "public-precedent-only",
-  "statsNote": "Shared history: core and research are two names for the same house checklist. Both show the same 572 public vault verdicts. Count that corpus once, not once per name.",
+  "statsNote": "Shared history: core and research are two names for the same house checklist. Both show the same 616 public vault verdicts. Count that corpus once, not once per name.",
   "pricing": {
     "priceTier": "free",
     "currency": "USD",
@@ -66,13 +66,13 @@
     "payoutReady": true
   },
   "statsSnapshot": {
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-20",
     "scope": "public-precedent-only",
-    "verdicts": 572,
-    "complete": 481,
-    "reject": 91,
+    "verdicts": 616,
+    "complete": 503,
+    "reject": 113,
     "appeals": 0,
-    "lastJudgedAt": "2026-12-17T13:31:11Z"
+    "lastJudgedAt": "2026-12-19T13:31:59Z"
   },
   "source": "https://a2a.thetribunl.com/rubrics/tribunl/research?version=0.2"
 }
