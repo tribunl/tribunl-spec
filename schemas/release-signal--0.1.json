@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thetribunl.com/schemas/release-signal--0.1.json",
+  "title": "Tribunl Release Signal receipt, Pay on Complete v0.1",
+  "description": "The receipt returned on every Pay on Complete outcome, including holds. Unknown upstream fields are null, never invented. Spec: spec/pay-on-complete-0.1.md. License: Apache-2.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "agreementId",
+    "idempotencyKey",
+    "verdict",
+    "state",
+    "checklistId",
+    "deliverableHash",
+    "appealDeadline",
+    "finality",
+    "releaseState"
+  ],
+  "properties": {
+    "specVersion": {
+      "type": "string",
+      "const": "0.1",
+      "description": "Pay on Complete spec version this receipt was produced under."
+    },
+    "agreementId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Dedupe key. Passed to the release callback for rail-side dedupe."
+    },
+    "rail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Rail name, for example acp or stripe-manual."
+    },
+    "railJobId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Job id on the rail, bound into the receipt."
+    },
+    "buyer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seller": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verdictId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taskId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jobId": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "complete",
+        "reject",
+        null
+      ],
+      "description": "Null when no verdict was reached."
+    },
+    "state": {
+      "enum": [
+        "released",
+        "held",
+        "pending-finality",
+        "release-failed"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "reject",
+        "payment-required",
+        "error",
+        "timeout",
+        "unknown-verdict",
+        "unsigned-verdict",
+        "appeal-window",
+        "release-failed",
+        null
+      ],
+      "description": "Why funds are held or pending. Null when released."
+    },
+    "checklistId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checklistHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deliverableHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceRef": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "leaf": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "TVF leaf hash. A complete verdict without a leaf or signer holds."
+    },
+    "receiptUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verdict signer. A complete verdict without a leaf or signer holds."
+    },
+    "judgedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "appealDeadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "finality": {
+      "enum": [
+        "appeal-window",
+        "immediate"
+      ]
+    },
+    "releaseState": {
+      "enum": [
+        "released",
+        "held",
+        "pending-finality",
+        "release-failed"
+      ],
+      "description": "Same value as state in v0.1."
+    },
+    "jobValueUsd": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "failedChecks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

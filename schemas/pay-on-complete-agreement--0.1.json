@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thetribunl.com/schemas/pay-on-complete-agreement--0.1.json",
+  "title": "Tribunl Pay on Complete agreement, v0.1",
+  "description": "The binding record created before judging. It pins the parties, the rail job, the checklist, the deliverable, the job value, and the finality choice. A complete verdict releases only the job it judged. Spec: spec/pay-on-complete-0.1.md. License: Apache-2.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specVersion",
+    "agreementId",
+    "idempotencyKey",
+    "checklistId",
+    "deliverableHash",
+    "jobValueUsd",
+    "finality"
+  ],
+  "properties": {
+    "specVersion": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "agreementId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Dedupe key. Duplicate and concurrent calls with the same key judge once and release at most once."
+    },
+    "rail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Rail name, for example acp or stripe-manual. The rail or the parties hold the funds."
+    },
+    "railJobId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Job id on the rail. Binding field: a verdict for another rail job does not release this agreement."
+    },
+    "buyer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "seller": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checklistId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Checklist locked before judging."
+    },
+    "checklistVersion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checklistHash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pinned checklist content hash. A verdict under a different hash does not release this agreement."
+    },
+    "briefHash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deliverableHash": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hash of the delivered work judged under this agreement. A revised delivery is a new agreement."
+    },
+    "jobValueUsd": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Job value in USD. The verdict fee is flat and never a cut of this value."
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "finality": {
+      "enum": [
+        "appeal-window",
+        "immediate"
+      ],
+      "description": "Chosen at agreement time, never after seeing the verdict. Default appeal-window. Immediate is explicit opt-in."
+    },
+    "appealWindowHours": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Appeal window length in hours. House default 48."
+    },
+    "appealWaived": {
+      "type": "boolean",
+      "description": "The losing party waived appeal. Only set with a real waiver."
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Agreement expiry agreed up front, when the rail sets one."
+    }
+  }
+}
