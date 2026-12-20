@@ -75,6 +75,10 @@ Notes:
 - `spec/rubric.schema.json`: meta-schema for checklist files in this repo.
 - `spec/verdict-bundle.json`: legacy evidence bundle format document.
 - `spec/tvf-summary.md`: short TVF summary and links to the full standard.
+- `spec/pay-on-complete-0.1.md`: Pay on Complete specification v0.1. Semantics, state machine, error table, finality, binding, non-goals.
+- `schemas/release-signal--0.1.json`: Release Signal receipt schema v0.1, the record returned on every outcome.
+- `schemas/pay-on-complete-agreement--0.1.json`: agreement and binding schema v0.1, pinned before judging.
+- `conformance/`: runnable Pay on Complete conformance suite, 15 items, mock judge fixtures, no network. See `conformance/README.md`.
 - `cli/validate.py`: validator. Python standard library only.
 - `.github/workflows/validate.yml`: runs validator on pull requests and pushes to main.
 - `INDEPENDENCE.md`: ownership, funding, model policy, and separation rules.
@@ -114,6 +118,7 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 - Checklists: https://thetribunl.com/rubrics/
 - Precedent: https://thetribunl.com/precedent/
 - TVF standard: https://thetribunl.com/standard/
+- Pay on Complete: https://thetribunl.com/pay-on-complete/
 - Python SDK: `pip install tribunl`
 - MCP server: `pip install tribunl-mcp`
 - JS SDK source: https://github.com/tribunl/tribunl-js
@@ -121,12 +126,19 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 
 ## License
 
-Repo code and docs are MIT. Checklist text is CC BY 4.0 where the checklist file says so. See `LICENSE`.
+Repo code is MIT. Checklist text is CC BY 4.0 where the checklist file says so. The Pay on Complete spec text is CC BY 4.0, its schemas are Apache-2.0, and the verifier and conformance code are MIT. See `LICENSE` and `LICENSES/Apache-2.0.txt`.
 
 
 ## Pay on Complete
 
-Lock payment on your rail. Tribunl judges delivered work against the pinned checklist. Complete releases. Reject holds for revision, refund, or dispute under rail rules. Rail or parties hold funds. Tribunl never holds funds, no take rate. ACP escrow first, proven Base mainnet.
+Lock payment on your rail. An independent judge checks the delivered work against a checklist locked before the job starts. Complete releases. Reject holds for revision, refund, or dispute under rail rules. The rail or the parties hold the funds. Tribunl never holds funds, never signs payments, and takes no cut of the job value: no take rate, ever. The fee is for the verdict, not a cut of the money.
+
+Pay on Complete v0.1 is published in this repo as a format anyone can implement: the spec in `spec/pay-on-complete-0.1.md`, the Release Signal receipt schema and the agreement schema in `schemas/`, and a runnable conformance suite in `conformance/`. Anyone can issue TVF verdicts and anyone can implement the pattern. Trust in an issuer is separate from conformance to the format. The pattern, spec, schemas, verifier, conformance suite, and badge display are free. Judging and trust are the paid parts.
+
+Finality defaults to the appeal window: a complete verdict inside the window is pending-finality and release does not run until the deadline passes or the losing party waives appeal. Immediate finality is explicit opt-in chosen at agreement time. Reject, judge error, timeout, unknown verdict, unsigned complete verdict, and payment required for the verdict fee all hold. No verdict, no release.
+
+House implementation: `@tribunl/sdk` 0.2.0 `payOnComplete` passes all 15 conformance items against mock judge fixtures, house labeled. A conformance claim must name the implementation and version and rest on a recorded passing run.
 
 Guide: https://thetribunl.com/pay-on-complete/
 Past verdicts: https://thetribunl.com/verdicts/
+Spec: https://thetribunl.com/standard/pay-on-complete-0.1/
