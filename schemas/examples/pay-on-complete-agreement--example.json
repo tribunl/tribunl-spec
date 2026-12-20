@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.1",
+  "agreementId": "example-agreement-1",
+  "idempotencyKey": "example-agreement-1",
+  "rail": "example-rail",
+  "railJobId": "example-job-1",
+  "buyer": "example-buyer",
+  "seller": "example-seller",
+  "checklistId": "core-research",
+  "checklistVersion": "0.2",
+  "checklistHash": "0x0a0d53e71e9adda348965d0eedd6eabc0092faff59f877f1a07d74d588f11230",
+  "briefHash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+  "deliverableHash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "jobValueUsd": 500,
+  "currency": "USD",
+  "finality": "appeal-window",
+  "appealWindowHours": 48,
+  "appealWaived": false,
+  "createdAt": "2026-12-20T00:00:00.000Z",
+  "expiresAt": null
+}
