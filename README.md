@@ -132,6 +132,8 @@ See `CONTRIBUTING.md`. A proposal needs scope, checks with pass and fail rules, 
 - JS SDK source: https://github.com/tribunl/tribunl-js
 - GitHub Action: `tribunl/tribunl-action@v1` (v1.1.0) emits the Pay on Complete releasable output and Release Signal receipt for a downstream release job, finality appeal-window by default.
 
+If Tribunl is useful to your agents, a [star](https://github.com/tribunl/tribunl-spec) helps other developers find it.
+
 ## License
 
 Repo code is MIT. Checklist text is CC BY 4.0 where the checklist file says so. The Pay on Complete spec text is CC BY 4.0, its schemas are Apache-2.0, and the verifier and conformance code are MIT. See `LICENSE` and `LICENSES/Apache-2.0.txt`.
